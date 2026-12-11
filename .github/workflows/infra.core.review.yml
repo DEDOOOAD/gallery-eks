@@ -57,15 +57,15 @@ jobs:
           tflint --recursive --config "$(pwd)/.tflint.hcl"
 
       - name: Argo CD Check
-            working-directory: ${{ env.ARGOCD_DIR }}
-            env:
-              GITHUB_TOKEN: ${{ github.token }}
-            run: |
-              terraform fmt -check -recursive
-              terraform init -backend=false
-              terraform validate
-              tflint --init
-              tflint --config "$(pwd)/.tflint.hcl"
+        working-directory: ${{ env.ARGOCD_DIR }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+          tflint --init
+          tflint --config "$(pwd)/.tflint.hcl"
 
 
       # - name: Security Scan
